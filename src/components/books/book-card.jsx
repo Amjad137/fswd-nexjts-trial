@@ -1,6 +1,12 @@
 import Image from 'next/image';
 
-export default function BookCard({ title, author, quantity, status }) {
+export default function BookCard({
+  title,
+  author,
+  quantity,
+  category,
+  isAvailable,
+}) {
   return (
     <div className='border border-gray-400 rounded-2xl w-56 pb-2 overflow-hidden shadow-xl'>
       <Image
@@ -23,8 +29,8 @@ export default function BookCard({ title, author, quantity, status }) {
           <p>{quantity}</p>
         </div>
         <div className='flex gap-2'>
-          <span>Status:</span>
-          <p>{status}</p>
+          <span>Category:</span>
+          <p>{category}</p>
         </div>
       </div>
       <div className='flex flex-col w-full items-center px-2 gap-2'>
