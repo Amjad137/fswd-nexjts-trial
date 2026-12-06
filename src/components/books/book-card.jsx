@@ -17,7 +17,7 @@ export default function BookCard({
       />
       <div className='mt-4 pl-2 pr-2'>
         <div className='flex gap-2'>
-          <span>Title:</span>
+          <span className="font-bold text-gray-700">Title:</span> 
           <h3 className='truncate'>{title}</h3>
         </div>
         <div className='flex gap-2'>
@@ -25,6 +25,11 @@ export default function BookCard({
           <p className='truncate'>{author}</p>
         </div>
         <div className='flex gap-2'>
+          <div className="flex gap-2 mt-2">
+            <span className="font-semibold">Status:</span>
+            <p className={isAvailable ? "text-green-500" : "text-red-500"}>{isAvailable ? "Available" : "Out of Stock"}</p>
+            </div>
+            <button className="mt-4 w-full bg-blue-600 text-white py-2 rounded-1g hover:bg-blue-700 transittion">View Details</button>
           <span>Quantity:</span>
           <p>{quantity}</p>
         </div>
