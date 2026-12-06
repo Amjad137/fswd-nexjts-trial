@@ -66,7 +66,7 @@ export default function App() {
           DevZee Library - Modified by Jeesan
         </h1>
         <p className='mt-2 text-sm text-gray-500'>
-          Discover and manage your favourite books
+          Your ultimate destination to discover new books, manage your collection, organize reading lists, and explore the world of literature.
         </p>
       </header>
 
