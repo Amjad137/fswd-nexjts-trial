@@ -24,7 +24,7 @@ export const Books = [
     id: 4,
     title: 'Harry Potter',
     author: 'J.K. Rowling',
-    quantity: 8,
+    quantity: 0,
     category: 'fantasy',
   },
   {
@@ -38,7 +38,7 @@ export const Books = [
     id: 6,
     title: 'Oliver Twist',
     author: 'Charles Dickens',
-    quantity: 5,
+    quantity: 0,
     category: 'classic',
   },
   {
@@ -52,7 +52,7 @@ export const Books = [
     id: 8,
     title: 'Alice in Wonderland',
     author: 'Lewis Carroll',
-    quantity: 2,
+    quantity: 4,
     category: 'fantasy',
   },
   {

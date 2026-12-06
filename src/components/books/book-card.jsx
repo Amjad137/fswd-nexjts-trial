@@ -24,14 +24,22 @@ export default function BookCard({
           <span>Author:</span>
           <p className='truncate'>{author}</p>
         </div>
-        <div className='flex gap-2'>
-          <div className="flex gap-2 mt-2">
-            <span className="font-semibold">Status:</span>
-            <p className={isAvailable ? "text-green-500" : "text-red-500"}>{isAvailable ? "Available" : "Out of Stock"}</p>
+        <div className="mt-2">
+            <div className="flex items-cener justify-between gap-1">
+              <div className="flex items-center gap-1">
+                 <span className="text-sm">Status:</span>
+                 <p className={`text-[12px] font-bold whitespace-nowrap ${ quantity > 0 ? "text-green-500" : "text-red-500" }`}>  {quantity > 0 ? "Available" : "Out of Stock"}
+                 </p>
+              </div>
+          
+            <button className="bg-blue-600 text-white px-2 py-1 rounded text-sm hover:bg-blue-700 transition">View Details</button>
             </div>
-            <button className="mt-4 w-full bg-blue-600 text-white py-2 rounded-1g hover:bg-blue-700 transittion">View Details</button>
-          <span>Quantity:</span>
-          <p>{quantity}</p>
+
+            <div className="flex items-center gap-1 mt-2">
+              <span className="text-sm">Quantity:</span>
+              <p className="text-sm">{quantity}</p>
+            </div>
+      
         </div>
         <div className='flex gap-2'>
           <span>Category:</span>
