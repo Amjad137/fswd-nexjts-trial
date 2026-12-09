@@ -1,6 +1,14 @@
-import BookCard from './card';
+import BookCard from './book-card';
 
-export default function BookList({ Books }) {
+export default function BookList({ Books, isLoading }) {
+  if (isLoading) {
+    return <p>Loading Books...</p>;
+  }
+
+  if (Books.length === 0) {
+    return <p>No Books Found</p>;
+  }
+
   return (
     <section className='flex flex-col w-full p-4'>
       <h2 className='text-3xl font-semibold mb-4'>Available Books</h2>
@@ -8,11 +16,11 @@ export default function BookList({ Books }) {
         {Books.map((book, index) => {
           return (
             <BookCard
-              key={index}
+              key={book.id}
               title={book.title}
               author={book.author}
               quantity={book.quantity}
-              status={book.status}
+              category={book.category}
             />
           );
         })}

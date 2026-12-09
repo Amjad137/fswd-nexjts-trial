@@ -1,0 +1,97 @@
+import React, { useState } from 'react';
+
+export default function AddBookForm({ onAddBook }) {
+  const [title, setTitle] = useState('');
+  const [author, setAuthor] = useState('');
+  const [quantity, setQuantity] = useState('');
+  const [category, setCategory] = useState('programming');
+
+  const [error, setError] = useState('');
+
+  function handleSubmit() {
+    event.preventDefault();
+
+    if (!title.trim() || !author.trim()) {
+      setError('Title and Author are required');
+      return;
+    }
+
+    if (title.length < 3) {
+      setError('Title should be more than 3 letter');
+      return;
+    }
+
+    onAddBook({
+      title,
+      author,
+      quantity: quantity,
+      category: category,
+    });
+
+    setTitle('');
+    setAuthor('');
+    setCategory('');
+    setQuantity('');
+    setError('');
+  }
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className='space-y-4 rounded-xl border border-gray-200 bg-white p-5'
+    >
+      <h2 className='text-lg font-semibold text-gray-900'>Add a new Book</h2>
+      <span>Category: {category}</span>
+      <div className='grid sm:grid-cols-2 gap-4'>
+        <div>
+          <label>Book Title:</label>
+          <input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder='Enter book title'
+            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+          />
+        </div>
+        <div>
+          <label>Author Name:</label>
+          <input
+            value={author}
+            onChange={(e) => setAuthor(e.target.value)}
+            placeholder='Enter author name'
+            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+          />
+        </div>
+        <div>
+          <label>Quantity:</label>
+          <input
+            value={quantity}
+            type='number'
+            onChange={(e) => setQuantity(e.target.value)}
+            placeholder='Enter available quantity'
+            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+          />
+        </div>
+        <div>
+          <label>Select Category</label>
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+          >
+            <option value='Programming'>Programming</option>
+            <option value='Self Development'>Self Development</option>
+            <option value='Finance'>Finance</option>
+            <option value='Education'>Education</option>
+          </select>
+        </div>
+
+        {error && <p className='text-sm text-red-600'>{error}</p>}
+        <button
+          type='submit'
+          className='bg-cyan-700 text-white w-24 rounded-2xl hover:cursor-pointer'
+        >
+          Add Book
+        </button>
+      </div>
+    </form>
+  );
+}
