@@ -1,12 +1,16 @@
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 export default function BookCard({
+  id,
   title,
   author,
   quantity,
   category,
   isAvailable,
 }) {
+  const router = useRouter();
+
   return (
     <div className='border border-gray-400 rounded-2xl w-56 pb-2 overflow-hidden shadow-xl'>
       <Image
@@ -17,29 +21,37 @@ export default function BookCard({
       />
       <div className='mt-4 pl-2 pr-2'>
         <div className='flex gap-2'>
-          <span className="font-bold text-gray-700">Title:</span> 
+          <span className='font-bold text-gray-700'>Title:</span>
           <h3 className='truncate'>{title}</h3>
         </div>
         <div className='flex gap-2'>
           <span>Author:</span>
           <p className='truncate'>{author}</p>
         </div>
-        <div className="mt-2">
-            <div className="flex items-cener justify-between gap-1">
-              <div className="flex items-center gap-1">
-                 <span className="text-sm">Status:</span>
-                 <p className={`text-[12px] font-bold whitespace-nowrap ${ quantity > 0 ? "text-green-500" : "text-red-500" }`}>  {quantity > 0 ? "Available" : "Out of Stock"}
-                 </p>
-              </div>
-          
-            <button className="bg-blue-600 text-white px-2 py-1 rounded text-sm hover:bg-blue-700 transition">View Details</button>
+        <div className='mt-2'>
+          <div className='flex items-cener justify-between gap-1'>
+            <div className='flex items-center gap-1'>
+              <span className='text-sm'>Status:</span>
+              <p
+                className={`text-[12px] font-bold whitespace-nowrap ${quantity > 0 ? 'text-green-500' : 'text-red-500'}`}
+              >
+                {' '}
+                {quantity > 0 ? 'Available' : 'Out of Stock'}
+              </p>
             </div>
 
-            <div className="flex items-center gap-1 mt-2">
-              <span className="text-sm">Quantity:</span>
-              <p className="text-sm">{quantity}</p>
-            </div>
-      
+            <button
+              onClick={() => router.push(`/books/${id}`)}
+              className='bg-blue-600 text-white px-2 py-1 rounded text-sm hover:bg-blue-700 transition'
+            >
+              View Details
+            </button>
+          </div>
+
+          <div className='flex items-center gap-1 mt-2'>
+            <span className='text-sm'>Quantity:</span>
+            <p className='text-sm'>{quantity}</p>
+          </div>
         </div>
         <div className='flex gap-2'>
           <span>Category:</span>
