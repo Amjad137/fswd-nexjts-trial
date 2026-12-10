@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 
+
 export default function AddBookForm({ onAddBook }) {
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
@@ -34,16 +35,19 @@ export default function AddBookForm({ onAddBook }) {
     setQuantity('');
     setError('');
   }
+
+
   return (
     <form
       onSubmit={handleSubmit}
       className='space-y-4 rounded-xl border border-gray-200 bg-white p-5'
     >
-      <h2 className='text-lg font-semibold text-gray-900'>Add a new Book</h2>
-      <span>Category: {category}</span>
+      <h2 className='text-lg font-bold text-gray-900'>Add a new Book</h2>
+      <p className="text-sm  font-semibold text-gray-400 ">Add a new book to your library.</p>
+      
       <div className='grid sm:grid-cols-2 gap-4'>
         <div>
-          <label>Book Title:</label>
+          <label className="text-sm font-semibold text-gray-900">Book Title:</label>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -52,7 +56,7 @@ export default function AddBookForm({ onAddBook }) {
           />
         </div>
         <div>
-          <label>Author Name:</label>
+          <label className="text-sm font-semibold text-gray-900">Author Name:</label>
           <input
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
@@ -61,7 +65,7 @@ export default function AddBookForm({ onAddBook }) {
           />
         </div>
         <div>
-          <label>Quantity:</label>
+          <label className="text-sm font-semibold text-gray-900">Quantity:</label>
           <input
             value={quantity}
             type='number'
@@ -71,7 +75,7 @@ export default function AddBookForm({ onAddBook }) {
           />
         </div>
         <div>
-          <label>Select Category</label>
+          <label className="text-sm font-semibold text-gray-900">Select Category</label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}

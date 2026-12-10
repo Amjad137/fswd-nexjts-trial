@@ -33,7 +33,7 @@ export default function BookCard({
             <div className='flex items-center gap-1'>
               <span className='text-sm'>Status:</span>
               <p
-                className={`text-[12px] font-bold whitespace-nowrap ${quantity > 0 ? 'text-green-500' : 'text-red-500'}`}
+                className={`text-[10px] font-bold whitespace-nowrap ${quantity > 0 ? 'text-green-500' : 'text-red-500'}`}
               >
                 {' '}
                 {quantity > 0 ? 'Available' : 'Out of Stock'}
