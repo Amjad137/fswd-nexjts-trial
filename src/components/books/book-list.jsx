@@ -11,7 +11,7 @@ export default function BookList({ Books, isLoading }) {
 
   return (
     <section className='flex flex-col w-full p-4'>
-      <h2 className='text-3xl font-semibold mb-4'>Available Books</h2>
+      {/* <h2 className='text-3xl font-semibold mb-4'>Available Books</h2> */}
       <section className='flex flex-wrap gap-2 w-full justify-between'>
         {Books.map((book, index) => {
           return (

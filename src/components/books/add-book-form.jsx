@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react';
 import React, { useState } from 'react';
 
 export default function AddBookForm({ onAddBook }) {
@@ -34,13 +35,14 @@ export default function AddBookForm({ onAddBook }) {
     setQuantity('');
     setError('');
   }
+
+  // Add Book Form
   return (
     <form
       onSubmit={handleSubmit}
       className='space-y-4 rounded-xl border border-gray-200 bg-white p-5'
     >
-      <h2 className='text-lg font-semibold text-gray-900'>Add a new Book</h2>
-      <span>Category: {category}</span>
+      
       <div className='grid sm:grid-cols-2 gap-4'>
         <div>
           <label>Book Title:</label>
@@ -87,8 +89,9 @@ export default function AddBookForm({ onAddBook }) {
         {error && <p className='text-sm text-red-600'>{error}</p>}
         <button
           type='submit'
-          className='bg-cyan-700 text-white w-24 rounded-2xl hover:cursor-pointer'
+          className='flex items-center  bg-cyan-700 text-white w-30 gap-1 rounded-2xl hover:cursor-pointer p-2 hover:bg-cyan-500 transition'
         >
+          <Plus size={23}/>
           Add Book
         </button>
       </div>
