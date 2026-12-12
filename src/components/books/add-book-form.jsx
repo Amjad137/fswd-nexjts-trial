@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 
 export default function AddBookForm({ onAddBook }) {
@@ -41,9 +40,7 @@ export default function AddBookForm({ onAddBook }) {
       className='space-y-4 rounded-xl border border-gray-200 bg-white p-5'
       style={{ backgroundImage: "url('/assets/Addbooking-cover.jpg')" }}
     >
-      <h2 className='text-xl font-bold text-blue-900'>
-        Add a New Book
-      </h2>
+      <h2 className='text-xl font-bold text-blue-900'>Add a New Book</h2>
 
       <div className='my-4 border-b-2 border-indigo-200'></div>
 
@@ -53,6 +50,9 @@ export default function AddBookForm({ onAddBook }) {
 
       <div className='grid gap-4 sm:grid-cols-2'>
         <div>
+          <label className='text-sm font-semibold text-gray-900'>
+            Book Title:
+          </label>
           <label className='text-sm font-semibold text-gray-900'>
             Book Title:
           </label>
@@ -68,6 +68,9 @@ export default function AddBookForm({ onAddBook }) {
           <label className='text-sm font-semibold text-gray-900'>
             Author Name:
           </label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Author Name:
+          </label>
           <input
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
@@ -77,6 +80,9 @@ export default function AddBookForm({ onAddBook }) {
         </div>
 
         <div>
+          <label className='text-sm font-semibold text-gray-900'>
+            Quantity:
+          </label>
           <label className='text-sm font-semibold text-gray-900'>
             Quantity:
           </label>
@@ -107,9 +113,7 @@ export default function AddBookForm({ onAddBook }) {
         </div>
       </div>
 
-      {error && (
-        <p className='text-sm text-red-600'>{error}</p>
-      )}
+      {error && <p className='text-sm text-red-600'>{error}</p>}
 
       <button
         type='submit'
