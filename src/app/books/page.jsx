@@ -8,7 +8,7 @@ import UIState from '@/components/ui/ui-state';
 import { BookOpen, Search } from 'lucide-react';
 import { useState } from 'react';
 
-export default function page() {
+export default function Page() {
   const [books, setBooks] = useState(Books);
   const [searchValue, setSearchValue] = useState('');
   const [appliedSearch, setAppliedSearch] = useState('');
