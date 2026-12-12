@@ -38,67 +38,82 @@ export default function AddBookForm({ onAddBook }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-xl border border-gray-200 bg-white p-5"
+      className='space-y-4 rounded-xl border border-gray-200 bg-white p-5'
+      style={{ backgroundImage: "url('/assets/Addbooking-cover.jpg')" }}
     >
-      <h2 className="text-lg font-semibold text-gray-900">
+      <h2 className='text-xl font-bold text-blue-900'>
         Add a New Book
       </h2>
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className='my-4 border-b-2 border-indigo-200'></div>
+
+      <p className='text-sm font-semibold text-blue-600'>
+        Add a new book to your library.
+      </p>
+
+      <div className='grid gap-4 sm:grid-cols-2'>
         <div>
-          <label>Book Title:</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Book Title:
+          </label>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Enter book title"
-            className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
+            placeholder='Enter book title'
+            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg'
           />
         </div>
 
         <div>
-          <label>Author Name:</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Author Name:
+          </label>
           <input
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
-            placeholder="Enter author name"
-            className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
+            placeholder='Enter author name'
+            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg focus:border-blue-500'
           />
         </div>
 
         <div>
-          <label>Quantity:</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Quantity:
+          </label>
           <input
             value={quantity}
-            type="number"
-            min="0"
+            type='number'
+            min='0'
             onChange={(e) => setQuantity(e.target.value)}
-            placeholder="Enter available quantity"
-            className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
+            placeholder='Enter available quantity'
+            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg focus:border-blue-500'
           />
         </div>
 
         <div>
-          <label>Select Category:</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Select Category:
+          </label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
+            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg focus:border-blue-500'
           >
-            <option value="Programming">Programming</option>
-            <option value="Self Development">Self Development</option>
-            <option value="Finance">Finance</option>
-            <option value="Education">Education</option>
+            <option value='Programming'>Programming</option>
+            <option value='Self Development'>Self Development</option>
+            <option value='Finance'>Finance</option>
+            <option value='Education'>Education</option>
           </select>
         </div>
       </div>
 
       {error && (
-        <p className="text-sm text-red-600">{error}</p>
+        <p className='text-sm text-red-600'>{error}</p>
       )}
 
       <button
-        type="submit"
-        className="bg-cyan-700 text-white px-5 py-2 rounded-lg hover:bg-cyan-800"
+        type='submit'
+        className='rounded-lg bg-cyan-700 px-5 py-2 text-white hover:bg-cyan-800'
       >
         Add Book
       </button>
