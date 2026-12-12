@@ -1,6 +1,5 @@
 import BookCard from './book-card';
 
-
 export default function BookList({ Books, isLoading }) {
   if (isLoading) {
     return <p>Loading Books...</p>;
@@ -11,9 +10,9 @@ export default function BookList({ Books, isLoading }) {
   }
 
   return (
-    <section className='flex flex-col items-center w-full p-4'>
-      <h2 className='text-3xl font-semibold mb-4'>Available Books</h2>
-      <section className='flex flex-wrap gap- w-full justify-between'>
+    <section className='flex flex-col w-full p-4'>
+      {/* <h2 className='text-3xl font-semibold mb-4'>Available Books</h2> */}
+      <section className='flex flex-wrap gap-2 w-full justify-between'>
         {Books.map((book, index) => {
           return (
             <BookCard

@@ -1,5 +1,5 @@
+import { Plus } from 'lucide-react';
 import React, { useState } from 'react';
-
 
 export default function AddBookForm({ onAddBook }) {
   const [title, setTitle] = useState('');
@@ -36,20 +36,18 @@ export default function AddBookForm({ onAddBook }) {
     setError('');
   }
 
-
+  // Add Book Form
   return (
     <form
       onSubmit={handleSubmit}
       className='space-y-4 rounded-xl border  border-gray-100 p-5'
-      style={{backgroundImage:"url('/assets/Addbooking-cover.jpg')"}}
+      style={{ backgroundImage: "url('/assets/Addbooking-cover.jpg')" }}
     >
-      <h2 className='text-xl font-bold text-blue-900'>Add a new Book</h2>
-      <div className="border-b-3 border-indigo-200 my-4"></div>
-      <p className="text-sm  font-semibold text-blue-600 ">Add a new book to your library.</p>
-      
       <div className='grid sm:grid-cols-2 gap-4'>
         <div>
-          <label className="text-sm font-semibold text-gray-900">Book Title:</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Book Title:
+          </label>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -58,7 +56,9 @@ export default function AddBookForm({ onAddBook }) {
           />
         </div>
         <div>
-          <label className="text-sm font-semibold text-gray-900">Author Name:</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Author Name:
+          </label>
           <input
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
@@ -67,7 +67,9 @@ export default function AddBookForm({ onAddBook }) {
           />
         </div>
         <div>
-          <label className="text-sm font-semibold text-gray-900">Quantity:</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Quantity:
+          </label>
           <input
             value={quantity}
             type='number'
@@ -77,7 +79,9 @@ export default function AddBookForm({ onAddBook }) {
           />
         </div>
         <div>
-          <label className="text-sm font-semibold text-gray-900">Select Category</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Select Category
+          </label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
@@ -93,8 +97,9 @@ export default function AddBookForm({ onAddBook }) {
         {error && <p className='text-sm text-red-600'>{error}</p>}
         <button
           type='submit'
-          className='bg-cyan-700 text-white w-24 rounded-2xl hover:cursor-pointer'
+          className='flex items-center  bg-cyan-700 text-white w-30 gap-1 rounded-2xl hover:cursor-pointer p-2 hover:bg-cyan-500 transition'
         >
+          <Plus size={23} />
           Add Book
         </button>
       </div>
