@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import AddBookForm from '@/components/books/add-book-form';
 import BookList from '@/components/books/book-list';
 import { Books } from '@/components/books/books';
@@ -60,15 +61,26 @@ export default function App() {
 
   return (
     <main className='mx-auto max-w-5xl space-y-8 px-5 py-10'>
-      {/* Header  */}
-      <header>
-        <h1 className='text-3xl font-bold tracking-tight text-gray-900'>
-          DevZee Library - Modified by Jeesan
-        </h1>
-        <p className='mt-2 text-sm text-gray-500'>
-          Your ultimate destination to discover new books, manage your collection, organize reading lists, and explore the world of literature.
-        </p>
-      </header>
+      
+      {/* Header */}
+<header>
+  <div className='flex items-center justify-between'>
+    <h1 className='text-3xl font-bold tracking-tight text-gray-900'>
+      DevZee Library
+    </h1>
+
+    <Link
+      href='/books/create'
+      className='rounded-lg bg-blue-600 px-4 py-2 text-white'
+    >
+      Create New Book
+    </Link>
+  </div>
+
+  <p className='mt-2 text-sm text-gray-500'>
+    Your ultimate destination to discover new books, manage your collection, organize reading lists, and explore the world of literature.
+  </p>
+</header>
 
       {/* Search */}
       <section className='space-y-4 rounded-xl border border-gray-200 bg-white p-5'>

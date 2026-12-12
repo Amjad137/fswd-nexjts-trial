@@ -1,14 +1,14 @@
+
 import React, { useState } from 'react';
 
 export default function AddBookForm({ onAddBook }) {
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
   const [quantity, setQuantity] = useState('');
-  const [category, setCategory] = useState('programming');
-
+  const [category, setCategory] = useState('Programming');
   const [error, setError] = useState('');
 
-  function handleSubmit() {
+  function handleSubmit(event) {
     event.preventDefault();
 
     if (!title.trim() || !author.trim()) {
@@ -16,82 +16,92 @@ export default function AddBookForm({ onAddBook }) {
       return;
     }
 
-    if (title.length < 3) {
-      setError('Title should be more than 3 letter');
+    if (title.trim().length < 3) {
+      setError('Title should be at least 3 letters');
       return;
     }
 
     onAddBook({
       title,
       author,
-      quantity: quantity,
-      category: category,
+      quantity,
+      category,
     });
 
     setTitle('');
     setAuthor('');
-    setCategory('');
+    setCategory('Programming');
     setQuantity('');
     setError('');
   }
+
   return (
     <form
       onSubmit={handleSubmit}
-      className='space-y-4 rounded-xl border border-gray-200 bg-white p-5'
+      className="space-y-4 rounded-xl border border-gray-200 bg-white p-5"
     >
-      <h2 className='text-lg font-semibold text-gray-900'>Add a new Book</h2>
-      <span>Category: {category}</span>
-      <div className='grid sm:grid-cols-2 gap-4'>
+      <h2 className="text-lg font-semibold text-gray-900">
+        Add a New Book
+      </h2>
+
+      <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label>Book Title:</label>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder='Enter book title'
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+            placeholder="Enter book title"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
           />
         </div>
+
         <div>
           <label>Author Name:</label>
           <input
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
-            placeholder='Enter author name'
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+            placeholder="Enter author name"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
           />
         </div>
+
         <div>
           <label>Quantity:</label>
           <input
             value={quantity}
-            type='number'
+            type="number"
+            min="0"
             onChange={(e) => setQuantity(e.target.value)}
-            placeholder='Enter available quantity'
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+            placeholder="Enter available quantity"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
           />
         </div>
+
         <div>
-          <label>Select Category</label>
+          <label>Select Category:</label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+            className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm"
           >
-            <option value='Programming'>Programming</option>
-            <option value='Self Development'>Self Development</option>
-            <option value='Finance'>Finance</option>
-            <option value='Education'>Education</option>
+            <option value="Programming">Programming</option>
+            <option value="Self Development">Self Development</option>
+            <option value="Finance">Finance</option>
+            <option value="Education">Education</option>
           </select>
         </div>
-
-        {error && <p className='text-sm text-red-600'>{error}</p>}
-        <button
-          type='submit'
-          className='bg-cyan-700 text-white w-24 rounded-2xl hover:cursor-pointer'
-        >
-          Add Book
-        </button>
       </div>
+
+      {error && (
+        <p className="text-sm text-red-600">{error}</p>
+      )}
+
+      <button
+        type="submit"
+        className="bg-cyan-700 text-white px-5 py-2 rounded-lg hover:bg-cyan-800"
+      >
+        Add Book
+      </button>
     </form>
   );
 }
