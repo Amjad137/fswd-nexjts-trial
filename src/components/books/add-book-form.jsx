@@ -40,44 +40,52 @@ export default function AddBookForm({ onAddBook }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className='space-y-4 rounded-xl border border-gray-200 bg-white p-5'
+      className='space-y-4 rounded-xl border  border-gray-100 p-5'
+      style={{ backgroundImage: "url('/assets/Addbooking-cover.jpg')" }}
     >
-      
       <div className='grid sm:grid-cols-2 gap-4'>
         <div>
-          <label>Book Title:</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Book Title:
+          </label>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder='Enter book title'
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+            className='w-full rounded-lg border border-gray-300 tansition-all duration-300 px-3 py-2.5 text-sm hover:shadow-lg hover:border-blue-400'
           />
         </div>
         <div>
-          <label>Author Name:</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Author Name:
+          </label>
           <input
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
             placeholder='Enter author name'
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+            className='w-full rounded-lg border border-gray-300 tansition-all duration-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500  hover:shadow-lg hover:border-blue-400'
           />
         </div>
         <div>
-          <label>Quantity:</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Quantity:
+          </label>
           <input
             value={quantity}
             type='number'
             onChange={(e) => setQuantity(e.target.value)}
             placeholder='Enter available quantity'
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+            className='w-full rounded-lg border border-gray-300 tansition-all duration-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 hover:shadow-lg hover:border-blue-400'
           />
         </div>
         <div>
-          <label>Select Category</label>
+          <label className='text-sm font-semibold text-gray-900'>
+            Select Category
+          </label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+            className='w-full rounded-lg border border-gray-300 tansition-all duration-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 hover:shadow-lg hover:border-blue-400'
           >
             <option value='Programming'>Programming</option>
             <option value='Self Development'>Self Development</option>
@@ -91,7 +99,7 @@ export default function AddBookForm({ onAddBook }) {
           type='submit'
           className='flex items-center  bg-cyan-700 text-white w-30 gap-1 rounded-2xl hover:cursor-pointer p-2 hover:bg-cyan-500 transition'
         >
-          <Plus size={23}/>
+          <Plus size={23} />
           Add Book
         </button>
       </div>
