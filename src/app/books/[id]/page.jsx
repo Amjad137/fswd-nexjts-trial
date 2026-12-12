@@ -11,12 +11,13 @@ export default function Page() {
   const matchedBook = Books.find((book) => book.id == bookId);
 
   if (!matchedBook) {
-    return 
+    return (
     <div className='min-h-screen bg-amber-50 flex items-center justify-center px-4'>
       <div className='bg-white border rounded-lg p-6 text-center'>
         <p className='text-2xl font-bold text-gray-800'>No Book Found</p>
       </div>
    </div>
+    )
   }
 
   return (
