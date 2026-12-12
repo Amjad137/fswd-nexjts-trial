@@ -6,6 +6,9 @@ import { Books } from '@/components/books/books';
 import SearchForm from '@/components/books/search-form';
 import UIState from '@/components/ui/ui-state';
 import { useState } from 'react';
+import Link from 'next/link';
+import {BookOpen, ArrowRight, Heart,BookSearch,LibraryBig} from 'lucide-react';
+
 
 export default function App() {
   const [books, setBooks] = useState(Books);
@@ -46,9 +49,9 @@ export default function App() {
   });
 
   const handleAddBook = (bookData) => {
-    const newBook = {
+    const newBookWithId = {
       id: Date.now(),
-      ...bookData,
+      ...bookData,id:Date.now(),
     };
 
     setBooks((previousBooks) => [...previousBooks, newBook]);
@@ -58,22 +61,78 @@ export default function App() {
     setAppliedSearch('');
   };
 
+
+  
+
   return (
-    <main className='mx-auto max-w-5xl space-y-8 px-5 py-10'>
+    
+    <main className='ml-64 max-w-5xl space-y-8 px-2 py-10'>
+      
       {/* Header  */}
-      <header>
-        <h1 className='text-3xl font-bold tracking-tight text-gray-900'>
-          DevZee Library - Modified by Jeesan
-        </h1>
-        <p className='mt-2 text-sm text-gray-500'>
-          Your ultimate destination to discover new books, manage your collection, organize reading lists, and explore the world of literature.
-        </p>
+     
+   <header id="home" className="sticky top-0 z-50 bg-[#29204A] border-b border-purple-900 shadow-md">
+      <div className="mx-w-2xl px-5 md:px-8 py-4 flex flex col sm:flex-row justify-between items-top gap-20">
+        <Link href="/" className="flex flex -row items-center gap-2 text-white">
+           <BookOpen size={24} /> 
+           <span className="text-sm font-extrabold tracking-tight">DevZee Library</span>
+        </Link>
+
+        <nav className="flex flex-row justify-end items-top gap-20 md:gap- text-sm font-semibold">
+          <a href="#home" className="text-white hover:text-purple-200">Home</a>
+           <a href="#books" className="text-white hover:text-purple-200">
+              Books
+            </a>
+            <a href="#add-book" className="text-white hover:text-purple-200">
+              Add Book
+            </a>
+            <a href="#books" className="flex items-top gap-1 text-white hover:text-pink-300">
+              <Heart size={16} />
+              Favorites
+            </a>
+          </nav>
+        </div> 
       </header>
+      
+      {/* Welcome Section */}
+<section className="w-full max-w-5xl mx-auto mt-8 mb-10 rounded-2xl px-6 py-10 md:px-10 md:py-14 bg-cover bg-center"
+style={{backgroundImage:"url('/assets/library-bg.jfif')"}}
+>
+
+  <h1 className=" text-2xl font-extrabold tracking-tight text-indigo-900 mb-5">
+    Welcome to our
+    <span className=" text-indigo-600 ml-2">
+      DevZee Library 😊
+    </span>
+  </h1>
+
+  <p className="text-sm leading-6 text-gray-600">
+    DevZee Library is a modern online library platform designed to make
+    learning and accessing knowledge easier and more convenient.
+    It provides users with a wide collection of digital books,
+    educational resources, programming materials, and study guides
+    across various subjects. With a user-friendly interface and easy
+    navigation, users can quickly explore, search, and access learning
+    materials anytime and anywhere. DevZee Library aims to encourage
+    self-learning, support students and developers, and create a digital
+    space where knowledge and technology come together.
+  </p>
+
+</section>
 
       {/* Search */}
       <section className='space-y-4 rounded-xl border border-gray-200 bg-white p-5'>
-        <h2 className='text-lg font-semibold'>Find Books</h2>
-      </section>
+        
+        <div className="flex flex -row items-center gap-10 bg-indigo-100 p-3 rounded-xl">
+    <BookSearch size={25} className="text-indigo-600" />
+
+    <h2 className="text-xl font-extrabold text-indigo-900">
+    Find Your Book
+  </h2>
+
+  </div>
+
+  
+       </section>
 
       <SearchForm
         searchValue={searchValue}
@@ -88,17 +147,49 @@ export default function App() {
         <AddBookForm onAddBook={handleAddBook} />
       </section>
 
+      {/* Button with next.js */}
+      <Link href="/books" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transistion duraion-300 ease-in-out shadow-md mb-4">
+          Explore Our Book Collection
+          
+      </Link>
+      
+
+      
+ 
+
       {/* Book List */}
-      <section className='space-y-5'>
+      <section className='space-y-8 bg-white rounded-2xl border border-purple-200 shadow-sm '>
         <div className='flex flex-col items-center justify-between'>
-          <div className='flex gap-4 items-center w-full justify-between'>
-            <h2 className='text-xl font-semibold'>Available Books</h2>
+          <div className='flex gap-4  w-full justify-between mt-8'>
+            <section className="w-full space-y-4 rounded-xl border border-gray-200 bg-white p-5 ">
+            <div className="flex flex-row items-center gap-10 bg-indigo-100 p-3 rounded-xl">
+               <LibraryBig size={40} className="text-indigo-600" />
+            
+            <div>
+              <h2 className='flex flex-row items-center text-2xl font-extrabold text-indigo-900'>Available Books</h2>
+              <p className="flex flex-row items-center text-sm text-gray-500">
+                Explore our collection of books
+              </p>
+
+            </div>
+           
+            
+
+            
 
             {!isLoading && !error && (
-              <span className='text-sm text-gray-500'>
-                {filteredBooks.length} results
+              <span className='ml-auto shrink-0 text-sm text-gray-500'>
+                
+                <button type="button" className="  bg-indigo-100 text-indigo-800 px-4 py-2 rounded-xl font-semibold text-sm 
+                hover:bg-indigo-200 transition-colors">
+                {filteredBooks.length} Results
+                </button>
+              
               </span>
+              
             )}
+             </div>
+            </section>
           </div>
           {isLoading ? (
             <UIState type='loading' message='Searching Books' />
@@ -114,6 +205,8 @@ export default function App() {
           )}
         </div>
       </section>
+
+      
     </main>
   );
 }

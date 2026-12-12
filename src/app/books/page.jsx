@@ -1,3 +1,8 @@
+'use client';
+import {Books} from '@/components/books/books';
+import { useParams } from 'next/navigation';
+import {Suspense} from 'react';
+
 export default function page() {
-  return <div>This is the Books Home Page</div>;
+  return <div>page</div>;
 }
