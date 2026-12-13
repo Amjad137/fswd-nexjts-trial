@@ -72,7 +72,7 @@ export default function App() {
       {/* Header */}
       <header
         id='home'
-        className='sticky top-0 z-50 border-b border-purple-900 bg-[#29204A] shadow-md'
+        className='sticky top-0 z-50 mx-4 mt-4 rounded-full border border-purple-900 bg-[#29204A] shadow-md'
       >
         <div className='flex flex-col justify-between gap-4 px-5 py-4 sm:flex-row md:px-8'>
           <Link
@@ -132,12 +132,19 @@ export default function App() {
       </section>
 
       {/* Create New Book Button */}
-      <div className='flex justify-end'>
+      <div className='flex flex-row items-center justify-between gap-4'>
         <Link
           href='/books/create'
-          className='rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700'
+          className='rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white shadow-md hover:bg-blue-700'
         >
           Create New Book
+        </Link>
+
+        <Link
+          href='/books'
+          className='rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white shadow-md hover:bg-blue-700'
+        >
+          Explore Our Book Collection
         </Link>
       </div>
 
@@ -163,64 +170,6 @@ export default function App() {
       <section id='add-book' className='space-y-4'>
         {success && <UIState type='success' message={success} />}
         <AddBookForm onAddBook={handleAddBook} />
-      </section>
-
-      {/* Explore Books Button */}
-      <Link
-        href='/books'
-        className='mb-4 inline-block rounded-lg bg-blue-600 px-8 py-3 font-semibold text-white shadow-md transition duration-300 ease-in-out hover:bg-blue-700'
-      >
-        Explore Our Book Collection
-      </Link>
-
-      {/* Book List */}
-      <section
-        id='books'
-        className='space-y-8 rounded-2xl border border-purple-200 bg-white shadow-sm'
-      >
-        <div className='flex flex-col items-center justify-between'>
-          <div className='mt-8 flex w-full justify-between gap-4'>
-            <section className='w-full space-y-4 rounded-xl border border-gray-200 bg-white p-5'>
-              <div className='flex flex-row items-center gap-10 rounded-xl bg-indigo-100 p-3'>
-                <LibraryBig size={40} className='text-indigo-600' />
-
-                <div>
-                  <h2 className='flex flex-row items-center text-2xl font-extrabold text-indigo-900'>
-                    Available Books
-                  </h2>
-
-                  <p className='flex flex-row items-center text-sm text-gray-500'>
-                    Explore our collection of books
-                  </p>
-                </div>
-
-                {!isLoading && !error && (
-                  <span className='ml-auto shrink-0 text-sm text-gray-500'>
-                    <button
-                      type='button'
-                      className='rounded-xl bg-indigo-100 px-4 py-2 text-sm font-semibold text-indigo-800 transition-colors hover:bg-indigo-200'
-                    >
-                      {filteredBooks.length} Results
-                    </button>
-                  </span>
-                )}
-              </div>
-            </section>
-          </div>
-
-          {isLoading ? (
-            <UIState type='loading' message='Searching Books' />
-          ) : error ? (
-            <UIState type='error' message='error' />
-          ) : filteredBooks.length === 0 ? (
-            <UIState
-              type='empty'
-              message='No Books found, Try Another keyword'
-            />
-          ) : (
-            <BookList Books={filteredBooks} />
-          )}
-        </div>
       </section>
     </main>
   );
