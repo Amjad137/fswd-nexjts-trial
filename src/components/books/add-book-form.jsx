@@ -41,7 +41,7 @@ export default function AddBookForm({ onAddBook }) {
     <form
       onSubmit={handleSubmit}
       className='space-y-4 rounded-xl border  border-gray-100 p-5'
-      style={{ backgroundImage: "url('/assets/Addbooking-cover.jpg')" }}
+      // style={{ backgroundImage: "url('/assets/Addbooking-cover.jpg')" }}
     >
       <div className='grid sm:grid-cols-2 gap-4'>
         <div>
@@ -97,7 +97,7 @@ export default function AddBookForm({ onAddBook }) {
         {error && <p className='text-sm text-red-600'>{error}</p>}
         <button
           type='submit'
-          className='flex items-center  bg-cyan-700 text-white w-30 gap-1 rounded-2xl hover:cursor-pointer p-2 hover:bg-cyan-500 transition'
+          className='flex items-center  bg-blue-500 text-white w-30 gap-1 rounded-2xl hover:cursor-pointer p-2 hover:bg-cyan-500 transition'
         >
           <Plus size={23} />
           Add Book
