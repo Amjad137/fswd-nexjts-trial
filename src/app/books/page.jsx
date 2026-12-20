@@ -88,19 +88,19 @@ export default function Page() {
 
         <button
           onClick={handleSearch}
-          className='rounded-full bg-cyan-700 px-5 text-white hover:bg-cyan-500 transition'
+          className='rounded-full bg-blue-500 px-5 text-white hover:bg-cyan-500 transition'
         >
           Search
         </button>
 
         <button
           onClick={handleClear}
-          className='rounded-full bg-cyan-700 px-5 text-white hover:bg-cyan-500 transition'
+          className='rounded-full bg-blue-500 px-5 text-white hover:bg-cyan-500 transition'
         >
           Clear
         </button>
 
-        <button className='flex items-center gap-2 rounded-full bg-cyan-700 px-5 text-white hover:bg-cyan-500 transition'>
+        <button className='flex items-center gap-2 rounded-full bg-blue-500 px-5 text-white hover:bg-cyan-500 transition'>
           <Search size={20} />
           Find Books
         </button>

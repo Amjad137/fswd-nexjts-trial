@@ -37,7 +37,7 @@ export default function AddBookForm({ onAddBook }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className='space-y-4 rounded-xl border border-gray-200 bg-white p-5'
+      className='space-y-4 rounded-xl border  border-gray-100 p-5'
       style={{ backgroundImage: "url('/assets/Addbooking-cover.jpg')" }}
     >
       <h2 className='text-xl font-bold text-blue-900'>Add a New Book</h2>
@@ -113,14 +113,15 @@ export default function AddBookForm({ onAddBook }) {
         </div>
       </div>
 
-      {error && <p className='text-sm text-red-600'>{error}</p>}
-
-      <button
-        type='submit'
-        className='rounded-lg bg-cyan-700 px-5 py-2 text-white hover:bg-cyan-800'
-      >
-        Add Book
-      </button>
+        {error && <p className='text-sm text-red-600'>{error}</p>}
+        <button
+          type='submit'
+          className='flex items-center  bg-cyan-700 text-white w-30 gap-1 rounded-2xl hover:cursor-pointer p-2 hover:bg-cyan-500 transition'
+        >
+          <Plus size={23} />
+          Add Book
+        </button>
+      </div>
     </form>
   );
 }
