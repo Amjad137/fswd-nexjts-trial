@@ -4,9 +4,9 @@ import AddBookForm from '@/components/books/add-book-form';
 import BookList from '@/components/books/book-list';
 import { Books } from '@/components/books/books';
 import SearchForm from '@/components/books/search-form';
-import UIState from '@/components/ui/ui-state';
-import { BookOpen, Search } from 'lucide-react';
 import { useState } from 'react';
+
+import {BookOpen, ArrowRight, Heart,BookSearch,LibraryBig, Search} from 'lucide-react';
 
 export default function Page() {
   const [books, setBooks] = useState(Books);
