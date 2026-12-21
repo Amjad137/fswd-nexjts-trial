@@ -1,4 +1,8 @@
+
+'use client';
+import { Plus } from 'lucide-react';
 import React, { useState } from 'react';
+
 
 export default function AddBookForm({ onAddBook }) {
   const [title, setTitle] = useState('');
@@ -44,74 +48,74 @@ export default function AddBookForm({ onAddBook }) {
 
       <div className='my-4 border-b-2 border-indigo-200'></div>
 
-      <p className='text-sm font-semibold text-blue-600'>
-        Add a new book to your library.
-      </p>
+        <p className='text-sm font-semibold text-blue-600'>
+          Add a new book to your library.
+        </p>
 
-      <div className='grid gap-4 sm:grid-cols-2'>
-        <div>
-          <label className='text-sm font-semibold text-gray-900'>
-            Book Title:
-          </label>
-          <label className='text-sm font-semibold text-gray-900'>
-            Book Title:
-          </label>
-          <input
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder='Enter book title'
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg'
-          />
-        </div>
+        <div className='grid gap-4 sm:grid-cols-2'>
+          <div>
+            <label className='text-sm font-semibold text-gray-900'>
+              Book Title:
+            </label>
+            <label className='text-sm font-semibold text-gray-900'>
+              Book Title:
+            </label>
+            <input
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder='Enter book title'
+              className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg'
+            />
+          </div>
 
-        <div>
-          <label className='text-sm font-semibold text-gray-900'>
-            Author Name:
-          </label>
-          <label className='text-sm font-semibold text-gray-900'>
-            Author Name:
-          </label>
-          <input
-            value={author}
-            onChange={(e) => setAuthor(e.target.value)}
-            placeholder='Enter author name'
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg focus:border-blue-500'
-          />
-        </div>
+          <div>
+            <label className='text-sm font-semibold text-gray-900'>
+              Author Name:
+            </label>
+            <label className='text-sm font-semibold text-gray-900'>
+              Author Name:
+            </label>
+            <input
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+              placeholder='Enter author name'
+              className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg focus:border-blue-500'
+            />
+          </div>
 
-        <div>
-          <label className='text-sm font-semibold text-gray-900'>
-            Quantity:
-          </label>
-          <label className='text-sm font-semibold text-gray-900'>
-            Quantity:
-          </label>
-          <input
-            value={quantity}
-            type='number'
-            min='0'
-            onChange={(e) => setQuantity(e.target.value)}
-            placeholder='Enter available quantity'
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg focus:border-blue-500'
-          />
-        </div>
+          <div>
+            <label className='text-sm font-semibold text-gray-900'>
+              Quantity:
+            </label>
+            <label className='text-sm font-semibold text-gray-900'>
+              Quantity:
+            </label>
+            <input
+              value={quantity}
+              type='number'
+              min='0'
+              onChange={(e) => setQuantity(e.target.value)}
+              placeholder='Enter available quantity'
+              className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg focus:border-blue-500'
+            />
+          </div>
 
-        <div>
-          <label className='text-sm font-semibold text-gray-900'>
-            Select Category:
-          </label>
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg focus:border-blue-500'
-          >
-            <option value='Programming'>Programming</option>
-            <option value='Self Development'>Self Development</option>
-            <option value='Finance'>Finance</option>
-            <option value='Education'>Education</option>
-          </select>
+          <div>
+            <label className='text-sm font-semibold text-gray-900'>
+              Select Category:
+            </label>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className='w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none transition-all duration-300 hover:border-blue-400 hover:shadow-lg focus:border-blue-500'
+            >
+              <option value='Programming'>Programming</option>
+              <option value='Self Development'>Self Development</option>
+              <option value='Finance'>Finance</option>
+              <option value='Education'>Education</option>
+            </select>
+          </div>
         </div>
-      </div>
 
         {error && <p className='text-sm text-red-600'>{error}</p>}
         <button
@@ -121,7 +125,6 @@ export default function AddBookForm({ onAddBook }) {
           <Plus size={23} />
           Add Book
         </button>
-      </div>
-    </form>
+        </form>
   );
 }
