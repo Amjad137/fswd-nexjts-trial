@@ -84,3 +84,5 @@ export const Books = [
     category: 'humor',
   },
 ];
+
+export const API_URL = process.env.NEXT_PUBLIC_API_URL;

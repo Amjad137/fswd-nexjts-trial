@@ -1,20 +1,57 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 'use client';
 
 import AddBookForm from '@/components/books/add-book-form';
 import BookList from '@/components/books/book-list';
-import { Books } from '@/components/books/books';
+import { API_URL, Books } from '@/components/books/books';
 import SearchForm from '@/components/books/search-form';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import {BookOpen, ArrowRight, Heart,BookSearch,LibraryBig, Search} from 'lucide-react';
+import {
+  BookOpen,
+  ArrowRight,
+  Heart,
+  BookSearch,
+  LibraryBig,
+  Search,
+} from 'lucide-react';
+import UIState from '@/components/ui/ui-state';
 
 export default function Page() {
-  const [books, setBooks] = useState(Books);
+  const [books, setBooks] = useState([]);
   const [searchValue, setSearchValue] = useState('');
   const [appliedSearch, setAppliedSearch] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  const fetchBooks = async () => {
+    console.log('Fetching Books');
+    //Exception Handling
+    try {
+      setIsLoading(true);
+      const response = await fetch(`${API_URL}/books`);
+      console.log('🚀 ~ fetchBooks ~ response:', response);
+      if (!response.ok) {
+        setError('Failed to fetch books');
+        throw new Error('Failed to fetch books');
+      }
+
+      const data = await response.json();
+      console.log('🚀 ~ fetchBooks ~ data:', data);
+      setBooks(data);
+      setError('');
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    console.log("I'm running");
+    fetchBooks();
+  }, []);
 
   const handleSearch = () => {
     setIsLoading(true);
@@ -45,19 +82,6 @@ export default function Page() {
       book.category.toLocaleLowerCase().includes(keyword)
     );
   });
-
-  const handleAddBook = (bookData) => {
-    const newBook = {
-      id: Date.now(),
-      ...bookData,
-    };
-
-    setBooks((previousBooks) => [...previousBooks, newBook]);
-    setSuccess(`"${bookData.title}" added successfully`);
-    setError('');
-    setSearchValue('');
-    setAppliedSearch('');
-  };
 
   return (
     <main className='w-full space-y-8 px-5 py-5'>
@@ -109,7 +133,7 @@ export default function Page() {
       {/* Add Book */}
       <section className='space-y-4'>
         {success && <UIState type='success' message={success} />}
-        <AddBookForm onAddBook={handleAddBook} />
+        <AddBookForm />
       </section>
 
       {/* Book List */}

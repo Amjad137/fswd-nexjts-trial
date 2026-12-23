@@ -10,15 +10,9 @@ export default function CreateBookPage() {
     <div>
       <h1>Create New Book</h1>
 
-      <AddBookForm
-        onAddBook={(bookData) => {
-          console.log(bookData);
-        }}
-      />
+      <AddBookForm />
 
-      <button onClick={() => router.push('/')}>
-        Back to Home
-      </button>
+      <button onClick={() => router.push('/')}>Back to Home</button>
     </div>
   );
 }
