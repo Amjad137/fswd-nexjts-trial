@@ -15,6 +15,7 @@ import {
   LibraryBig,
   Search,
 } from 'lucide-react';
+import Navbar from '@/components/books/nav-bar';
 
 export default function App() {
   const [books, setBooks] = useState(Books);
@@ -69,45 +70,9 @@ export default function App() {
 
   return (
     <main className='w-full space-y-8 px-5 py-5'>
-      {/* Header */}
-      <header
-        id='home'
-        className='sticky top-0 z-50 mx-4 mt-0.5 rounded-full border border-purple-900 bg-[#29204A] shadow-md'
-      >
-        <div className='flex flex-col justify-between gap-4 px-5 py-4 sm:flex-row md:px-8'>
-          <Link
-            href='/'
-            className='flex flex-row items-center gap-2 text-white'
-          >
-            <BookOpen size={24} />
-            <span className='font-bold text-xl tracking-tight'>
-              DevZee Library
-            </span>
-          </Link>
+      {/*NavBar*/}
+      <Navbar />
 
-          <nav className='flex flex-row items-center gap-5 text-sm font-semibold'>
-            <a href='#home' className='text-white hover:text-purple-200'>
-              Home
-            </a>
-
-            <a href='#books' className='text-white hover:text-purple-200'>
-              Books
-            </a>
-
-            <a href='#add-book' className='text-white hover:text-purple-200'>
-              Add Book
-            </a>
-
-            <a
-              href='#books'
-              className='flex items-center gap-1 text-white hover:text-pink-300'
-            >
-              <Heart size={16} />
-              Favorites
-            </a>
-          </nav>
-        </div>
-      </header>
 
       {/* Welcome Section */}
       <section
@@ -149,11 +114,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Add Book */}
-      <section id='add-book' className='space-y-4'>
-        {success && <UIState type='success' message={success} />}
-        <AddBookForm onAddBook={handleAddBook} />
-      </section>
     </main>
   );
 }
