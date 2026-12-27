@@ -1,21 +1,13 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 'use client';
 
-import AddBookForm from '@/components/books/add-book-form';
 import BookList from '@/components/books/book-list';
-import { API_URL, Books } from '@/components/books/books';
-import SearchForm from '@/components/books/search-form';
+import { API_URL } from '@/components/books/books';
 import { useEffect, useState } from 'react';
-
-import {
-  BookOpen,
-  ArrowRight,
-  Heart,
-  BookSearch,
-  LibraryBig,
-  Search,
-} from 'lucide-react';
+import { BookOpen, Search, Plus, X, LibraryBig } from 'lucide-react';
 import UIState from '@/components/ui/ui-state';
+import Navbar from '@/components/books/nav-bar';
+import Link from 'next/link';
 
 export default function Page() {
   const [books, setBooks] = useState([]);
@@ -23,22 +15,13 @@ export default function Page() {
   const [appliedSearch, setAppliedSearch] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
 
   const fetchBooks = async () => {
-    console.log('Fetching Books');
-    //Exception Handling
     try {
       setIsLoading(true);
       const response = await fetch(`${API_URL}/books`);
-      console.log('🚀 ~ fetchBooks ~ response:', response);
-      if (!response.ok) {
-        setError('Failed to fetch books');
-        throw new Error('Failed to fetch books');
-      }
-
+      if (!response.ok) throw new Error('Failed to fetch books');
       const data = await response.json();
-      console.log('🚀 ~ fetchBooks ~ data:', data);
       setBooks(data);
       setError('');
     } catch (error) {
@@ -49,20 +32,16 @@ export default function Page() {
   };
 
   useEffect(() => {
-    console.log("I'm running");
     fetchBooks();
   }, []);
 
   const handleSearch = () => {
     setIsLoading(true);
     setError('');
-    setSuccess('');
-
     setTimeout(() => {
-      const keyword = searchValue.trim();
-      setAppliedSearch(keyword);
+      setAppliedSearch(searchValue.trim());
       setIsLoading(false);
-    }, 3000);
+    }, 1000);
   };
 
   const handleClear = () => {
@@ -70,101 +49,110 @@ export default function Page() {
     setSearchValue('');
     setAppliedSearch('');
     setError('');
-    setSuccess('');
   };
 
   const filteredBooks = books.filter((book) => {
     const keyword = appliedSearch.toLowerCase();
-
     return (
-      book.title.toLocaleLowerCase().includes(keyword) ||
-      book.author.toLocaleLowerCase().includes(keyword) ||
-      book.category.toLocaleLowerCase().includes(keyword)
+      book.title.toLowerCase().includes(keyword) ||
+      book.author.toLowerCase().includes(keyword) ||
+      book.category.toLowerCase().includes(keyword)
     );
   });
 
   return (
-    <main className='w-full space-y-8 px-5 py-5'>
-      {/* Header  */}
-      <header>
-        <h3 className='text-cyan-700 text-lg font-medium'>Our Collection</h3>
-        <h1 className='text-6xl font-bold text-[#041E42]'>
-          Manage Your <span className='text-cyan-500'>Books</span>
+    <main className='min-h-screen w-full space-y-8 bg-slate-50 px-5 py-5'>
+      <Navbar />
+
+      {/* Header */}
+      <header className='rounded-3xl bg-[#29204A] px-6 py-10 text-white shadow-md md:px-10'>
+        <h3 className='font-medium text-cyan-300'>Our Collection</h3>
+        <h1 className='mt-1 text-5xl font-bold md:text-6xl'>
+          Manage Your <span className='text-cyan-400'>Books</span>
         </h1>
-        <p className='mt-2 text-sm text-gray-500'>
-          Add new books, search from our collection and keep track of available
-          books.
+        <p className='mt-3 max-w-xl text-sm text-slate-300'>
+          Add new books, search from our collection and keep track of available books.
         </p>
+
+        <div className='mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm'>
+          <LibraryBig size={18} className='text-cyan-300' />
+          {books.length} books in collection
+        </div>
       </header>
 
-      {/* SEARCH BAR */}
-      <section className='mb-4 flex gap-4'>
-        <div className='flex flex-1 items-center rounded-full border bg-white px-5'>
-          <Search size={20} className='text-gray-500 ' />
-
+      {/* Search Bar */}
+      <section className='flex flex-col gap-3 rounded-3xl border bg-white p-4 shadow-sm md:flex-row'>
+        <div className='flex flex-1 items-center gap-2 rounded-full border bg-slate-50 px-5 focus-within:border-cyan-500 focus-within:bg-white'>
+          <Search size={20} className='shrink-0 text-gray-400' />
           <input
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
             placeholder='Search by title, author, or category...'
-            className='w-full border-none p-2 outline-none'
+            className='w-full bg-transparent p-3 outline-none'
           />
+          {searchValue && (
+            <button onClick={handleClear} className='text-gray-400 hover:text-gray-700'>
+              <X size={18} />
+            </button>
+          )}
         </div>
 
         <button
           onClick={handleSearch}
-          className='rounded-full bg-blue-500 px-5 text-white hover:bg-cyan-500 transition'
+          className='rounded-full bg-[#041E42] px-6 py-3 font-medium text-white transition hover:bg-cyan-600'
         >
           Search
         </button>
 
         <button
           onClick={handleClear}
-          className='rounded-full bg-blue-500 px-5 text-white hover:bg-cyan-500 transition'
+          className='rounded-full border px-6 py-3 font-medium text-gray-600 transition hover:bg-slate-100'
         >
           Clear
         </button>
 
-        <button className='flex items-center gap-2 rounded-full bg-blue-500 px-5 text-white hover:bg-cyan-500 transition'>
-          <Search size={20} />
-          Find Books
-        </button>
-      </section>
-
-      {/* Add Book */}
-      <section className='space-y-4'>
-        {success && <UIState type='success' message={success} />}
-        <AddBookForm />
+        <Link
+          href='/books/create'
+          className='flex items-center justify-center gap-2 rounded-full bg-cyan-500 px-6 py-3 font-medium text-white shadow-md transition hover:bg-cyan-600'
+        >
+          <Plus size={20} />
+          Add New Book
+        </Link>
       </section>
 
       {/* Book List */}
-      <section className='space-y-5'>
-        <div className='flex flex-col items-center justify-between'>
-          <div className='flex gap-4 items-center w-full justify-between'>
-            <div className='flex w-80 gap-2 p-4'>
-              {' '}
-              <BookOpen className='size-7 ' />
-              <h2 className='text-2xl font-semibold'>Available Books</h2>{' '}
+      <section className='space-y-5 pb-10'>
+        <div className='flex items-center justify-between'>
+          <div className='flex items-center gap-3'>
+            <div className='rounded-full bg-cyan-100 p-2 text-cyan-700'>
+              <BookOpen className='size-6' />
             </div>
-
-            {!isLoading && !error && (
-              <span className='text-sm text-gray-500'>
-                {filteredBooks.length} results
-              </span>
-            )}
+            <h2 className='text-2xl font-semibold text-[#041E42]'>Available Books</h2>
           </div>
-          {isLoading ? (
-            <UIState type='loading' message='Searching Books' />
-          ) : error ? (
-            <UIState type='error' message='error' />
-          ) : filteredBooks.length === 0 ? (
-            <UIState
-              type='empty'
-              message='No Books found, Try Another keyword'
-            />
-          ) : (
-            <BookList Books={filteredBooks} />
+
+          {!isLoading && !error && (
+            <span className='rounded-full bg-white px-4 py-1 text-sm text-gray-500 shadow-sm'>
+              {filteredBooks.length} results
+            </span>
           )}
         </div>
+
+        {appliedSearch && !isLoading && (
+          <p className='text-sm text-gray-500'>
+            Results for <span className='font-semibold text-cyan-700'>"{appliedSearch}"</span>
+          </p>
+        )}
+
+        {isLoading ? (
+          <UIState type='loading' message='Searching Books' />
+        ) : error ? (
+          <UIState type='error' message={error} />
+        ) : filteredBooks.length === 0 ? (
+          <UIState type='empty' message='No Books found, Try Another keyword' />
+        ) : (
+          <BookList Books={filteredBooks} />
+        )}
       </section>
     </main>
   );
