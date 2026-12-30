@@ -13,9 +13,9 @@ function BookPage() {
   const [error, setError] = useState('');
 
   const params = useParams();
-  const bookId = params.id;
+  const bookId = params._id;
 
-  // const book = Books.find((book) => book.id == bookId);
+  // const book = Books.find((book) => book._id == bookId);
 
   const getBookById = async () => {
     try {

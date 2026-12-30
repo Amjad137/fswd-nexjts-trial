@@ -11,18 +11,36 @@ import Link from 'next/link';
 
 export default function Page() {
   const [books, setBooks] = useState([]);
+  const [totalBooks, setTotalBooks] = useState(0);
   const [searchValue, setSearchValue] = useState('');
   const [appliedSearch, setAppliedSearch] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const fetchBooks = async () => {
+  const fetchBooks = async (searchQuery = '') => {
     try {
       setIsLoading(true);
-      const response = await fetch(`${API_URL}/books`);
+      setError('');
+
+      const params = new URLSearchParams();
+
+      if (searchQuery) {
+        params.set('searchKey', searchQuery);
+      }
+
+      const queryString = params.toString();
+
+      const url = queryString
+        ? `${API_URL}/books?${queryString}`
+        : `${API_URL}/books`;
+
+      const response = await fetch(url);
+
       if (!response.ok) throw new Error('Failed to fetch books');
+
       const data = await response.json();
-      setBooks(data);
+      setBooks(data.books);
+      setTotalBooks(data.totalBooks);
       setError('');
     } catch (error) {
       setError(error.message);
@@ -71,7 +89,8 @@ export default function Page() {
           Manage Your <span className='text-cyan-400'>Books</span>
         </h1>
         <p className='mt-3 max-w-xl text-sm text-slate-300'>
-          Add new books, search from our collection and keep track of available books.
+          Add new books, search from our collection and keep track of available
+          books.
         </p>
 
         <div className='mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm'>
@@ -92,7 +111,10 @@ export default function Page() {
             className='w-full bg-transparent p-3 outline-none'
           />
           {searchValue && (
-            <button onClick={handleClear} className='text-gray-400 hover:text-gray-700'>
+            <button
+              onClick={handleClear}
+              className='text-gray-400 hover:text-gray-700'
+            >
               <X size={18} />
             </button>
           )}
@@ -128,7 +150,9 @@ export default function Page() {
             <div className='rounded-full bg-cyan-100 p-2 text-cyan-700'>
               <BookOpen className='size-6' />
             </div>
-            <h2 className='text-2xl font-semibold text-[#041E42]'>Available Books</h2>
+            <h2 className='text-2xl font-semibold text-[#041E42]'>
+              Available Books
+            </h2>
           </div>
 
           {!isLoading && !error && (
@@ -140,7 +164,10 @@ export default function Page() {
 
         {appliedSearch && !isLoading && (
           <p className='text-sm text-gray-500'>
-            Results for <span className='font-semibold text-cyan-700'>"{appliedSearch}"</span>
+            Results for{' '}
+            <span className='font-semibold text-cyan-700'>
+              &quot;{appliedSearch}&quot;
+            </span>
           </p>
         )}
 
@@ -151,7 +178,7 @@ export default function Page() {
         ) : filteredBooks.length === 0 ? (
           <UIState type='empty' message='No Books found, Try Another keyword' />
         ) : (
-          <BookList Books={filteredBooks} />
+          <BookList Books={filteredBooks} isLoading={isLoading} />
         )}
       </section>
     </main>

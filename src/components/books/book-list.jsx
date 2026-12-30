@@ -16,8 +16,8 @@ export default function BookList({ Books, isLoading }) {
         {Books.map((book, index) => {
           return (
             <BookCard
-              key={book.id}
-              id={book.id}
+              key={book._id}
+              id={book._id}
               title={book.title}
               author={book.author}
               quantity={book.quantity}
